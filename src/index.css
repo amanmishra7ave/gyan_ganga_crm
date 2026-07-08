@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+/* Enable class-based dark mode via data-theme attribute */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+@theme {
+  --color-brand-50: #fdfaeb;
+  --color-brand-100: #fbf0c4;
+  --color-brand-200: #f7df85;
+  --color-brand-300: #f3c748;
+  --color-brand-400: #eea91b;
+  --color-brand-500: #d98c10;
+  --color-brand-600: #bc690b;
+  --color-brand-700: #95490c;
+  --color-brand-800: #7a3b0e;
+  --color-brand-900: #643010;
+  --color-brand-950: #3a1705;
+}
+
+/* ============================================================
+   LIGHT THEME (DEFAULT)
+   Warm ivory/marble palette — Premium Indian showroom aesthetic
+   ============================================================ */
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background-color: #faf8f3;
+  color: #1c1410;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+}
+
+/* ============================================================
+   DARK THEME
+   ============================================================ */
+[data-theme="dark"] body {
+  background-color: #020617;
+  color: #f8fafc;
+}
+
+/* ============================================================
+   GLASS / CARD SYSTEM — Dual-mode
+   ============================================================ */
+.glass {
+  background: rgba(255, 252, 247, 0.80);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(217, 140, 16, 0.12);
+}
+
+[data-theme="dark"] .glass {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-premium {
+  background: rgba(255, 254, 250, 0.92);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(217, 140, 16, 0.14);
+  box-shadow: 0 4px 24px rgba(139, 90, 0, 0.07), 0 1px 4px rgba(139, 90, 0, 0.04);
+}
+
+[data-theme="dark"] .glass-premium {
+  background: radial-gradient(100% 100% at 0% 0%, rgba(30, 41, 59, 0.4) 0%, rgba(15, 23, 42, 0.8) 100%);
+  border: 1px solid rgba(243, 199, 72, 0.12);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================================
+   GOLD BRAND UTILITIES
+   ============================================================ */
+.gold-text-gradient {
+  background: linear-gradient(135deg, #f7df85 0%, #eea91b 50%, #bc690b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+[data-theme="light"] .gold-text-gradient,
+body:not([data-theme="dark"]) .gold-text-gradient {
+  background: linear-gradient(135deg, #95490c 0%, #d98c10 55%, #eea91b 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gold-glow {
+  box-shadow: 0 0 25px rgba(217, 140, 16, 0.15);
+}
+
+[data-theme="dark"] .gold-glow {
+  box-shadow: 0 0 25px rgba(243, 199, 72, 0.12);
+}
+
+.gold-glow-strong {
+  box-shadow: 0 0 35px rgba(217, 140, 16, 0.3);
+}
+
+.gold-glow-hover {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.gold-glow-hover:hover {
+  box-shadow: 0 8px 30px rgba(217, 140, 16, 0.18);
+  border-color: rgba(217, 140, 16, 0.35) !important;
+  transform: translateY(-2px);
+}
+
+[data-theme="dark"] .gold-glow-hover:hover {
+  box-shadow: 0 0 30px rgba(243, 199, 72, 0.25);
+}
+
+/* ============================================================
+   SCROLLBAR
+   ============================================================ */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Light mode custom scrollbar for main areas */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #e2d8c8; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover { background: #d4c4a8; }
+
+[data-theme="dark"] ::-webkit-scrollbar-thumb { background: #1e293b; }
+[data-theme="dark"] ::-webkit-scrollbar-thumb:hover { background: #334155; }
+
+/* ============================================================
+   RECHARTS — Light mode chart overrides
+   ============================================================ */
+.recharts-cartesian-grid line { stroke: #f0ebe0 !important; }
+[data-theme="dark"] .recharts-cartesian-grid line { stroke: #1e293b !important; }
+
+/* ============================================================
+   THEME TOGGLE ANIMATION
+   ============================================================ */
+.theme-toggle-btn {
+  transition: all 0.3s ease;
+}
+.theme-toggle-btn:hover {
+  transform: rotate(20deg) scale(1.1);
+}
